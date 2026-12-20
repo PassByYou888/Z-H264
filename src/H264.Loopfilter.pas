@@ -36,7 +36,7 @@ procedure DeblockMB(const mbx, mby: int32_t; const f: TFrame; const cqp: Boolean
 
 implementation
 
-{ The unified h264_simd_x64.obj is linked once by Z.h264.Util. This unit only
+{ The unified h264_simd_x64.obj is linked once by H264.Util. This unit only
   declares the external entry point, exactly like the other SIMD consumers.
   The declaration and both call sites below are compiled out on non-Win64
   targets, which keeps the pure Pascal deblocker free of unresolved externals. }
