@@ -65,7 +65,7 @@ implementation
 uses Z.Status;
 
 {$IF Defined(H264_X64_SIMD)}
-{ Kernels resolved from the single h264_simd_x64.obj linked by Z.h264.Util. }
+{ Kernels resolved from the single h264_simd_x64.obj linked by H264.Util. }
 {$IFNDEF FPC}
 {$L h264_simd_x64.obj}
 {$ENDIF}
