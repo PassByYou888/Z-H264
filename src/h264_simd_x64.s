@@ -212,7 +212,7 @@ h264_icore_4x4_x64:
 #
 # Dst always uses the codec's fixed 16-byte prediction stride. Src points at
 # the current block origin; the top row is at Src - stride and the left column
-# at Src - 1, exactly as in Z.h264.Intra_pred.pas.
+# at Src - 1, exactly as in H264.Intra_pred.pas.
 # -----------------------------------------------------------------------------
 
 # procedure h264_intra_top4_x64(Src, Dst: pbyte; stride: int32)
