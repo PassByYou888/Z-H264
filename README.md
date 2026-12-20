@@ -25,19 +25,11 @@
 
 ## 依赖与仓库结构
 
-```text
-Z-H264/
-├─ src\        H.264 本体（48 个文件）：34 个 .pas、H264.Platform.inc、
-│              6 个 Win64 COFF .obj、5 个 .asm、2 个 GNU as .s
-├─ dep\        依赖闭包（302 个文件）：194 个 .pas、105 个 .inc、
-│              2 个 .obj、1 个 MemoryRaster_DefaultFont.RES
-├─ demo\       三台 Lazarus/FPC 实验台 + pmmake.pms + screenshots\
-├─ source-data\ CodeBuilder 配置、PRU 任务单与 OX2 工作区/执行模型
-├─ README.md / README_en.md
-├─ llms.txt
-├─ LICENSE     GPL-3.0-or-later 全文与 Fev 署名说明
-└─ .gitignore
-```
+- `src\` —— H.264 本体（48 个文件）：34 个 `.pas`、`H264.Platform.inc`、6 个 Win64 COFF `.obj`、5 个 `.asm`、2 个 GNU as `.s`。
+- `dep\` —— 依赖闭包（302 个文件）：194 个 `.pas`、105 个 `.inc`、2 个 `.obj`、1 个 `MemoryRaster_DefaultFont.RES`。
+- `demo\` —— 三台 Lazarus/FPC 实验台、`pmmake.pms` 与 `screenshots\` 截图目录。
+- `source-data\` —— CodeBuilder 配置、PRU 任务单与 OX2 工作区/执行模型。
+- 根目录 —— `README.md`、`README_en.md`、`llms.txt`、`LICENSE`（GPL-3.0-or-later 全文与 Fev 署名说明）、`.gitignore`。
 
 **为什么需要 `dep\`**：`src\` 的 Reader / Writer 直接面对 `TMRaster` 与 `TPlanarImage`，依赖 `Z.MemoryRaster` 光栅库做图像读写与缩放；光栅库又依赖 `Z.Core`、`Z.PascalStrings`、`Z.UnicodeMixedLib`、`Z.MemoryStream`、`Z.Geometry2D/3D`、`Z.Status`、`Z.Agg` 等 Z 系基础单元。`dep\` 是按编译期真实引用关系算出的传递闭包，已包含这些单元、它们引用的 `.inc`、MD5 对象文件与内置字体资源（`Z.MemoryRaster.Font.inc` 通过 `{$RESOURCE}` 引用）。详见 [`dep/README.md`](dep/README.md)。
 
