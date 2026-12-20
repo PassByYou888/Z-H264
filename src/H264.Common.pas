@@ -1,7 +1,7 @@
 { Shared H.264 codec records, constants and block layout.
   Defines TFrame and TMacroblock plus slice/MB/intra/inter enum values shared by
   encoder and decoder. Pointer fields inside these records are non-owning; frame
-  allocation and release stay in Z.h264.Frame. }
+  allocation and release stay in H264.Frame. }
 unit H264.Common;
 
 {$DEFINE FPC_DELPHI_MODE}
