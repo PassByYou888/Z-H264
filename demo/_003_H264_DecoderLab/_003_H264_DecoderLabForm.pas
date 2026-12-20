@@ -1,8 +1,8 @@
 unit _003_H264_DecoderLabForm;
 
-{ H.264 Decoder Lab - interacts with X:\h264\Z.h264.Reader.pas (TH264_Reader,
+{ H.264 Decoder Lab - interacts with src\H264.Reader.pas (TH264_Reader,
   which wraps the pure-Pascal Baseline decoder TH264Decoder) and uses
-  X:\h264\Z.h264.Writer.pas only to generate the sample clip <exe>_input.h264.
+  src\H264.Writer.pas only to generate the sample clip <exe>_input.h264.
 
   The form is designed in the visual designer (.lfm); no control is created in
   code. Every file the demo reads or writes lives next to the executable and
@@ -231,10 +231,10 @@ procedure T_003_H264_DecoderLabForm.LoadDocs;
 begin
   MemoDocs.Lines.Clear;
   MemoDocs.Lines.Add('PURPOSE');
-  MemoDocs.Lines.Add('Decode <exe>_input.h264 frame by frame with Z.H264.Reader (TH264_Reader), which wraps the pure-Pascal Baseline decoder TH264Decoder, and try its decoding options without recompiling.');
+  MemoDocs.Lines.Add('Decode <exe>_input.h264 frame by frame with H264.Reader (TH264_Reader), which wraps the pure-Pascal Baseline decoder TH264Decoder, and try its decoding options without recompiling.');
   MemoDocs.Lines.Add('');
   MemoDocs.Lines.Add('CLICK PATH');
-  MemoDocs.Lines.Add('1) If the input clip is missing, click "Generate sample": it writes <exe>_input.h264 with Z.H264.Writer (80 frames, 320x240, 25 fps, gop 25, qp 26, LoopFilterEnabled=True so slice headers allow decoder deblocking) and opens it. An existing <exe>_input.h264 is opened automatically when the form shows.');
+  MemoDocs.Lines.Add('1) If the input clip is missing, click "Generate sample": it writes <exe>_input.h264 with H264.Writer (80 frames, 320x240, 25 fps, gop 25, qp 26, LoopFilterEnabled=True so slice headers allow decoder deblocking) and opens it. An existing <exe>_input.h264 is opened automatically when the form shows.');
   MemoDocs.Lines.Add('2) Edit the fields on the left.');
   MemoDocs.Lines.Add('3) Click "Decode frame": applies the options, seeks to the frame index and decodes one frame into the preview.');
   MemoDocs.Lines.Add('4) "Next frame" / "Prev frame" step +1 / -1 using the same options.');
@@ -1146,7 +1146,7 @@ begin
       c.Font.Color := clSilver;
       hint := 'No frame decoded yet.' + sLineBreak +
         'Click "Generate sample" (writes ' + ExtractFileName(FInputPath) +
-        ' with Z.H264.Writer)' + sLineBreak +
+        ' with H264.Writer)' + sLineBreak +
         'then "Decode frame". "Self test" runs the built-in checks.';
       c.TextRect(Rect(PicMargin, PicTop, PaintBox.Width - PicMargin, PaintBox.Height), 16, 24, hint);
       c.Brush.Style := bsSolid;
