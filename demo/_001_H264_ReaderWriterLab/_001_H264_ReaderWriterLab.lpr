@@ -1,7 +1,7 @@
 program _001_H264_ReaderWriterLab;
 
 { H.264 Reader / Writer Lab - Lazarus / FPC (LCL) demo for the two standalone
-  pure-Pascal libraries added to X:\h264:
+  pure-Pascal libraries in the repository src folder:
 
     H264.Reader.pas  TH264_Reader  reads an Annex-B elementary stream frame
                                      by frame, seeks to key frames or seconds
