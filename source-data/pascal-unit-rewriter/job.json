@@ -1,0 +1,152 @@
+{
+  "schema": "pascal-unit-rewrite/v1",
+  "name": "Z-H264",
+  "description": "Rename Z.h264.* namespace to H264.* across Z-H264 repository",
+  "source_dir": "R:\\Z-H264",
+  "workspace_output": "D:\\Temp\\zh264_scb\\rewrite\\Z-H264.OX2",
+  "model_output": "D:\\Temp\\zh264_scb\\rewrite\\Z-H264_Model.OX2",
+  "units": [
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.BitStream.pas",
+      "new_name": "H264.BitStream.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.Common.pas",
+      "new_name": "H264.Common.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.dec.BitStream.pas",
+      "new_name": "H264.dec.BitStream.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.dec.Decoder.pas",
+      "new_name": "H264.dec.Decoder.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.dec.Macroblock.pas",
+      "new_name": "H264.dec.Macroblock.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.dec.Params.pas",
+      "new_name": "H264.dec.Params.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.dec.Recon.pas",
+      "new_name": "H264.dec.Recon.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.dec.VLC.pas",
+      "new_name": "H264.dec.VLC.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.Decoder.pas",
+      "new_name": "H264.Decoder.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.Encoder.pas",
+      "new_name": "H264.Encoder.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.Frame.pas",
+      "new_name": "H264.Frame.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.Image_LIB.pas",
+      "new_name": "H264.Image_LIB.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.inter_pred.pas",
+      "new_name": "H264.inter_pred.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.Intra_pred.pas",
+      "new_name": "H264.Intra_pred.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.Loopfilter.pas",
+      "new_name": "H264.Loopfilter.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.Macroblock.pas",
+      "new_name": "H264.Macroblock.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.MB_encoder.pas",
+      "new_name": "H264.MB_encoder.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.Motion_comp.pas",
+      "new_name": "H264.Motion_comp.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.motion_est_search.pas",
+      "new_name": "H264.motion_est_search.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.Motion_est.pas",
+      "new_name": "H264.Motion_est.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.Parameters.pas",
+      "new_name": "H264.Parameters.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.pas",
+      "new_name": "H264.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.Pixel_LIB.pas",
+      "new_name": "H264.Pixel_LIB.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.Platform.inc",
+      "new_name": "H264.Platform.inc"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.RateControl.pas",
+      "new_name": "H264.RateControl.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.Reader.pas",
+      "new_name": "H264.Reader.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.Stats.pas",
+      "new_name": "H264.Stats.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.stream.pas",
+      "new_name": "H264.stream.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.tables.pas",
+      "new_name": "H264.tables.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.Transquant.pas",
+      "new_name": "H264.Transquant.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.Types.pas",
+      "new_name": "H264.Types.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.Util.pas",
+      "new_name": "H264.Util.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.VLC.pas",
+      "new_name": "H264.VLC.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.Writer.pas",
+      "new_name": "H264.Writer.pas"
+    },
+    {
+      "source": "R:\\Z-H264\\src\\Z.h264.Y4M.pas",
+      "new_name": "H264.Y4M.pas"
+    }
+  ],
+  "symbols": [],
+  "custom": []
+}
