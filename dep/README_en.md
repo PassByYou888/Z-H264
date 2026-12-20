@@ -13,17 +13,15 @@ This directory is not an optional sample dependency: it is the minimal transitiv
 
 ## Contents by purpose
 
-| Group | Main files | Purpose |
-|---|---|---|
-| Build switches | `Z.Define.inc` | Platform/compiler/feature macros shared by Pascal units |
-| Z core runtime | `Z.Core.pas` + `Z.Core.*.inc` (19), `Z.FPC.GenericList.pas`, `Z.Instance.Tool.pas` | Base types, threads/atomics/timers, generic lists, object base classes |
-| Strings and utilities | `Z.PascalStrings.pas`, `Z.UPascalStrings.pas`, `Z.UnicodeMixedLib.pas`, `Z.MemoryStream.pas`, `Z.FragmentBuffer.pas`, `Z.HashList.Templet.pas`, `Z.ListEngine.pas`, `Z.TextDataEngine.pas`, `Z.Number.pas`, `Z.Int128.pas`, `Z.Parsing.pas`, `Z.UReplace.pas`, `Z.Expression.pas`, `Z.Cadencer.pas`, `Z.Notify.pas`, `Z.Status.pas`, `Z.Status.Exception_Helper.pas` | String/encoding conversion, memory streams, hash lists, parsing, status output |
-| Geometry and math | `Z.Geometry2D.pas`, `Z.Geometry3D.pas`, `Z.Geometry.Low.pas`, `Z.Geometry.*.inc`, `Z.Line2D.Templet.pas`, `Z.OpCode.pas`, `Z.BulletMovementEngine.pas`, `Z.Snappy_Pas.pas` | 2D/3D geometry types and rectangle/scaling math |
-| Data and serialization | `Z.Json.pas`, `Z.Json_*.inc`, `Z.Delphi.JsonDataObjects.pas`, `Z.ZDB2.pas`, `Z.DFE.pas`, `Z.Compress.pas`, `Z.LZ4_Pas.pas`, `Z.ZDB*` | Runtime configuration, compression and object stream dependencies |
-| Hashing and ciphers | `Z.MD5.pas`, `Z.MD5_32.obj`, `Z.MD5_64.obj`, `Z.AES.pas`, `Z.Cipher.pas` + `Z.Cipher.*.inc` | Checksums and internal security dependencies |
-| Raster library (MemoryRaster) | `Z.MemoryRaster.pas`, `Z.MemoryRaster.*.pas/.inc`, `Z.MemoryRaster.JPEG.*`, `Z.MemoryRaster.PNG.*`, `Z.MemoryRaster.WEBP.*`, `Z.JLS.*`, `MemoryRaster_DefaultFont.RES` | Image container, scaling, pixel formats, PNG/JPEG/WEBP/JPEG-LS codecs and built-in font |
-| Vector rendering (Agg) | `Z.Agg.*.pas/.inc` (about 100 files) | Vector/filter/pixel-format backend for MemoryRaster |
-| Other referenced units | `Z.DrawEngine.pas`, `Z.MemoryRaster.WEBP.pas`, etc. | Units referenced by the raster library or samples |
+- **Build switches**: `Z.Define.inc`; Platform/compiler/feature macros shared by Pascal units
+- **Z core runtime**: `Z.Core.pas` + `Z.Core.*.inc` (19), `Z.FPC.GenericList.pas`, `Z.Instance.Tool.pas`; Base types, threads/atomics/timers, generic lists, object base classes
+- **Strings and utilities**: `Z.PascalStrings.pas`, `Z.UPascalStrings.pas`, `Z.UnicodeMixedLib.pas`, `Z.MemoryStream.pas`, `Z.FragmentBuffer.pas`, `Z.HashList.Templet.pas`, `Z.ListEngine.pas`, `Z.TextDataEngine.pas`, `Z.Number.pas`, `Z.Int128.pas`, `Z.Parsing.pas`, `Z.UReplace.pas`, `Z.Expression.pas`, `Z.Cadencer.pas`, `Z.Notify.pas`, `Z.Status.pas`, `Z.Status.Exception_Helper.pas`; String/encoding conversion, memory streams, hash lists, parsing, status output
+- **Geometry and math**: `Z.Geometry2D.pas`, `Z.Geometry3D.pas`, `Z.Geometry.Low.pas`, `Z.Geometry.*.inc`, `Z.Line2D.Templet.pas`, `Z.OpCode.pas`, `Z.BulletMovementEngine.pas`, `Z.Snappy_Pas.pas`; 2D/3D geometry types and rectangle/scaling math
+- **Data and serialization**: `Z.Json.pas`, `Z.Json_*.inc`, `Z.Delphi.JsonDataObjects.pas`, `Z.ZDB2.pas`, `Z.DFE.pas`, `Z.Compress.pas`, `Z.LZ4_Pas.pas`, `Z.ZDB*`; Runtime configuration, compression and object stream dependencies
+- **Hashing and ciphers**: `Z.MD5.pas`, `Z.MD5_32.obj`, `Z.MD5_64.obj`, `Z.AES.pas`, `Z.Cipher.pas` + `Z.Cipher.*.inc`; Checksums and internal security dependencies
+- **Raster library (MemoryRaster)**: `Z.MemoryRaster.pas`, `Z.MemoryRaster.*.pas/.inc`, `Z.MemoryRaster.JPEG.*`, `Z.MemoryRaster.PNG.*`, `Z.MemoryRaster.WEBP.*`, `Z.JLS.*`, `MemoryRaster_DefaultFont.RES`; Image container, scaling, pixel formats, PNG/JPEG/WEBP/JPEG-LS codecs and built-in font
+- **Vector rendering (Agg)**: `Z.Agg.*.pas/.inc` (about 100 files); Vector/filter/pixel-format backend for MemoryRaster
+- **Other referenced units**: `Z.DrawEngine.pas`, `Z.MemoryRaster.WEBP.pas`, etc.; Units referenced by the raster library or samples
 
 > `dep\` is not H.264-specific and does not include the codec units already in `src\`; abandoned display bridges such as `Z.DrawEngine.H264.pas` are outside this repository.
 
