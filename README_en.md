@@ -25,19 +25,11 @@ If you need to decode ordinary Internet video (High profile, CABAC, B-frames, 10
 
 ## Dependencies and repository layout
 
-```text
-Z-H264/
-├─ src\        H.264 codec (48 files): 34 .pas, H264.Platform.inc,
-│              6 Win64 COFF .obj, 5 .asm, 2 GNU as .s
-├─ dep\        Dependency closure (302 files): 194 .pas, 105 .inc,
-│              2 .obj, 1 MemoryRaster_DefaultFont.RES
-├─ demo\       Three Lazarus/FPC labs + pmmake.pms + screenshots\
-├─ source-data\ CodeBuilder config, PRU job spec, OX2 workspace/model
-├─ README.md / README_en.md
-├─ llms.txt
-├─ LICENSE     Full GPL-3.0-or-later text with Fev attribution
-└─ .gitignore
-```
+- `src\` — H.264 codec (48 files): 34 `.pas`, `H264.Platform.inc`, 6 Win64 COFF `.obj`, 5 `.asm`, 2 GNU as `.s`.
+- `dep\` — Dependency closure (302 files): 194 `.pas`, 105 `.inc`, 2 `.obj`, 1 `MemoryRaster_DefaultFont.RES`.
+- `demo\` — Three Lazarus/FPC labs, `pmmake.pms`, and the `screenshots\` folder.
+- `source-data\` — CodeBuilder config, PRU job spec, OX2 workspace/model.
+- Root files — `README.md`, `README_en.md`, `llms.txt`, `LICENSE` (full GPL-3.0-or-later text with Fev attribution), `.gitignore`.
 
 **Why `dep\` is required**: the Reader / Writer in `src\` work directly with `TMRaster` and `TPlanarImage`, so they depend on the `Z.MemoryRaster` raster library for image access and scaling; the raster library in turn depends on `Z.Core`, `Z.PascalStrings`, `Z.UnicodeMixedLib`, `Z.MemoryStream`, `Z.Geometry2D/3D`, `Z.Status`, `Z.Agg`, and other Z-framework base units. `dep\` is the transitive closure computed from real compile-time references: units, their `.inc` files, the MD5 object files, and the built-in font resource referenced by `{$RESOURCE}` in `Z.MemoryRaster.Font.inc`. See [`dep/README_en.md`](dep/README_en.md).
 
