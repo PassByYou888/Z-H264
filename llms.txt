@@ -1,0 +1,158 @@
+# Z-H264
+
+> Pure-Pascal H.264 Baseline codec library with Annex-B stream Reader/Writer facade, slice-parallel multithreaded encoder, multithreaded decoder, and Win64 x64 SIMD kernels. Repository includes the complete Z-framework base and MemoryRaster raster-library dependency closure (`dep\`). License: GPL-3.0-or-later (includes Fev H.264 GPLv3-or-later lineage in x64 assembly kernels and encoder code).
+
+## Summary
+
+- Language: Object Pascal (FPC 3.2.2 / Lazarus and Delphi 13 syntax), pure Pascal codec, no C libraries or external DLLs.
+- Repository layout: `src\` (H.264 codec, 48 files, units named `H264.*`, 34 `.pas` + 1 `.inc` + 6 `.obj` + 5 `.asm` + 2 `.s`), `dep\` (Z-framework base + raster library closure, 302 files, original `Z.*` names), `demo\` (3 Lazarus/FPC labs + `pmmake.pms` + screenshots), `source-data\` (CodeBuilder config and PRU job/OX2 files).
+- Namespace: `H264.*` for the codec; `Z.*` kept unchanged in `dep\`. Unit rename was done with PascalUnitRewriteTool (35 unit rules, 0 symbol, 0 custom).
+- License: GPL-3.0-or-later (root `LICENSE`); H.264 itself is a patent-pool standard, no patent license granted.
+
+## Key facts
+
+- Codec scope: H.264 Baseline profile subset (ISO/IEC 14496-10 Baseline, `profile_idc = 66`), 4:2:0 8-bit, CAVLC; encoder produces IDR + P pictures (no B-frames, no CABAC, no 8x8 transform, no High profile, no 10-bit).
+- Core APIs:
+  - `TH264_Writer` (`H264.Writer.pas`): `Create(FileName)` / `Create(Stream)`; `OpenH264Codec(Width, Height, PSF, QParam = -1)` or `OpenH264Codec(Width, Height, PSF, gop, bFrame, QParam)`; `EncodeRaster(TMRaster [, var Updated: Integer])`; `Flush` finishes writing and releases the encoder; `CloseCodec`; properties `Gop`, `QParam`, `AnalysisLevel`, `SubpixelMELevel`, `NumReferenceFrames`, `LoopFilterEnabled`, `AdaptiveQuant`, `ChromaQParamOffset`, `FilterThreadEnabled`, `IgnoreChroma`, `ABRBitrate`, `TotalFrames`, `ThreadCount`, `MultithreadEnabled`, `AutoThreads`, `Size`, `Opened`, `LastError`.
+  - `TH264_Reader` (`H264.Reader.pas`): `Create(VideoSource)`; `OpenVideo`; `OpenStream`; `Opened`, `LastError`, `StreamWidth`, `StreamHeight`, `KeyFrameCount`, `PSF`; `NextFrame`; `ReadFrame(TMRaster, CopyBoolean)`; `SeekFrame(Index)`; `Seek(Seconds)`; `Frame_Is_KeyFrame(Index)`; `ResetFit(Width, Height)`; `DecoderLoopFilterEnabled`, `DecoderDeblockMode`, `DecoderThreadCount`, `DecoderMultithreadEnabled`.
+  - Low-level encoder/decoder: `TH264_Encoder___` (`H264.Encoder.pas`), `TEncodingParameters` (`H264.Parameters.pas`), `TH264Decoder` (`H264.dec.Decoder.pas`), legacy facades `TH264Writer___` (`H264.pas`), `TH264Reader` (`H264.Decoder.pas`).
+- Build paths: add `src\` and `dep\` to unit search path (`-Fu`, Lazarus `OtherUnitFiles`, Delphi `-U`); include directives are source-relative (`{$I ..\dep\Z.Define.inc}`, `{$I H264.Platform.inc}`, `{$I Z.Define.inc}`).
+- Platform switch: `src\H264.Platform.inc` defines `H264_X64_SIMD` only on Win64 x64; define `H264_PURE_PASCAL` to force pure-Pascal kernels. SIMD `.obj` are Win64 COFF and cannot link on non-Win64 targets.
+- Size: `src\` 34 Pascal units + 1 include (~15,169 lines); `dep\` 302 files (194 `.pas`, 105 `.inc`, 2 `.obj`, 1 `.RES`); 3 demos.
+
+## Capabilities
+
+- Annex-B `.h264` elementary stream writing to file or `TCore_Stream`; Raster (TMRaster) input, automatic YV12 conversion and optional Fit resize.
+- Constant QP (0..51) and two-pass ABR bitrate control (`ABRBitrate` with `TotalFrames`); GOP / key-frame interval; analysis level 0..3; sub-pixel motion estimation 0..4; 1..16 reference frames; adaptive quantization; chroma QP offset -12..12; in-loop deblocking and optional deblock worker thread; luma-only mode; automatic SEI parameter summary string.
+- Slice-parallel (sliced threads) encoder multithreading: `ThreadCount` 1..64, `MultithreadEnabled`, `AutoThreads` adaptive pool; single-thread output remains bit-identical, multithreaded streams add slice headers and are standard Baseline multi-slice streams.
+- Annex-B stream indexing by access unit; decode single or multi-slice pictures; in-loop deblocking; cropped planar output; seek by frame index or time; key-frame jump; Fit scaling; copy or zero-copy raster read.
+- Multithreaded decoder: slice-level parallelism, half-pixel hpel row parallelism, deblock plane parallelism (`DecoderThreadCount` / `DecoderMultithreadEnabled` / `DecoderDeblockMode`), bit-identical output to single-thread mode.
+- Win64 x64 SIMD kernels for pixel, transform/quant, intra prediction, motion compensation, frame padding/deblocking, with assembly sources and prebuilt COFF objects included.
+- Three Lazarus/FPC LCL labs with unattended `-auto` self-tests and screenshots.
+
+## Quick start
+
+```pascal
+uses SysUtils, Z.MemoryRaster, H264.Writer, H264.Reader;
+
+var
+  W: TH264_Writer;
+  Rd: TH264_Reader;
+  Raster: TMRaster;
+begin
+  W := TH264_Writer.Create('out.h264');
+  try
+    W.Gop := 30;
+    W.QParam := 26;
+    if W.OpenH264Codec(320, 240, 30, W.Gop, 0, W.QParam) then
+      begin
+        // W.EncodeRaster(Raster); for each 320x240 source frame
+        W.Flush;
+      end;
+  finally
+    W.Free;
+  end;
+
+  Rd := TH264_Reader.Create('out.h264');
+  try
+    if Rd.Opened then
+      while Rd.NextFrame do
+        if Rd.ReadFrame(Raster, True) then
+          begin
+            // use decoded Raster
+          end;
+  finally
+    Rd.Free;
+  end;
+end;
+```
+
+Build demos:
+
+```bat
+pmmake demo\pmmake.pms --build --mode=Release
+demo\Binary\_001_H264_ReaderWriterLab.exe -auto
+demo\Binary\_002_H264_EncoderLab.exe -auto
+demo\Binary\_003_H264_DecoderLab.exe -auto
+```
+
+## API / unit map
+
+Facade / I/O:
+- `H264.Reader.pas` — `TH264_Reader`, `TH264FrameEntry` (access-unit index, decode, seek, fit)
+- `H264.Writer.pas` — `TH264_Writer` (Annex-B writer facade, parameter surface)
+- `H264.pas` — legacy `TH264Writer___` facade (stream/file wrapper, `Flush` only flushes I/O cache)
+- `H264.Decoder.pas` — legacy `TH264Reader` facade
+- `H264.Y4M.pas` — Y4M (YUV4MPEG2) test I/O reader/writer
+
+Encoder:
+- `H264.Encoder.pas` — `TH264_Encoder___`, `EncodeFrame`, `GetLastFrame`, slice-parallel worker orchestration
+- `H264.Parameters.pas` — `TEncodingParameters` (QP, GOP, ME, loop filter, ABR, threads, SEI summary)
+- `H264.RateControl.pas` — rate control / 2-pass ABR
+- `H264.MB_encoder.pas` — macroblock encoding
+- `H264.Macroblock.pas` — macroblock structures and helpers
+- `H264.Motion_est.pas`, `H264.motion_est_search.pas` — motion estimation
+- `H264.Motion_comp.pas`, `H264.inter_pred.pas` — inter prediction / motion compensation
+- `H264.Intra_pred.pas` — intra prediction (4x4 modes and 16x16)
+- `H264.Transquant.pas` — transform and quantization
+- `H264.VLC.pas` — CAVLC encoding
+- `H264.stream.pas` — SPS/PPS/slice/macroblock bitstream writer, VUI timing
+- `H264.Frame.pas`, `H264.Loopfilter.pas` — frame container, deblocking
+
+Decoder:
+- `H264.dec.Decoder.pas` — `TH264Decoder` main decode loop and worker pool
+- `H264.dec.Params.pas` — SPS/PPS parsing
+- `H264.dec.BitStream.pas` — bit reader, emulation-prevention removal
+- `H264.dec.VLC.pas` — CAVLC decoding
+- `H264.dec.Macroblock.pas` — macroblock decoding
+- `H264.dec.Recon.pas` — reconstruction
+
+Shared:
+- `H264.Types.pas`, `H264.Common.pas`, `H264.Image_LIB.pas` (`TPlanarImage`), `H264.BitStream.pas`, `H264.Pixel_LIB.pas`, `H264.Util.pas`, `H264.tables.pas`, `H264.Stats.pas`, `H264.Platform.inc`.
+
+Dependencies (`dep\`): Z-framework base (`Z.Core`, `Z.PascalStrings`, `Z.UPascalStrings`, `Z.UnicodeMixedLib`, `Z.MemoryStream`, `Z.Geometry2D/3D`, `Z.Status`, `Z.Json`, `Z.ZDB2`, `Z.Cipher`, `Z.AES`, `Z.MD5` + `.obj`, `Z.Define.inc`) and raster library (`Z.MemoryRaster` + PNG/JPEG/WEBP/JPEG-LS units, `Z.Agg.*` vector backend, `Z.MemoryRaster_DefaultFont.RES` font resource). See `dep\README.md`.
+
+## Repository index
+
+- `README.md` / `README_en.md` — Chinese / English documentation, dependency explanation, build steps, license, screenshot gallery at the end.
+- `dep\README.md` / `dep\README_en.md` — dependency closure contents and compiler path configuration.
+- `demo\README.md` / `demo\README_en.md` — demo catalogue, build/run commands, screenshot links.
+- `source-data\README.md` / `source-data\README_en.md` — build and rename inputs, original paths, rerun preconditions.
+- `source-data\codebuilder\Z-H264.code_cfg` — CodeBuilder export config (4 rules).
+- `source-data\pascal-unit-rewriter\job.json` — PRU job spec (35 unit renames).
+- `source-data\pascal-unit-rewriter\Z-H264.OX2`, `Z-H264_Model.OX2` — PRU workspace and execution model.
+- `LICENSE` — GPL-3.0-or-later full text with Fev attribution header.
+
+## Demos / screenshots
+
+- `demo\_001_H264_ReaderWriterLab` — reader/writer workbench (record 120 synthetic frames, play/pause, open `.h264`, key jumps, Fit, 51 checks).
+- `demo\_002_H264_EncoderLab` — encoder parameter lab (all encoder tuning knobs editable, decode + PSNR verify, 91 checks).
+- `demo\_003_H264_DecoderLab` — decoder parameter lab (sample generation, frame stepping, decode deblock/seek/copy/thread options, 48 checks).
+- Screenshots: `demo\screenshots\_001_H264_ReaderWriterLab.jpg`, `_002_H264_EncoderLab.jpg`, `_003_H264_DecoderLab.jpg` (quality-50 JPG converted with MemoryRaster); embedded with captions at the end of root README.md / README_en.md.
+
+## Verification
+
+- FPC 3.2.2 (Windows x64, Lazarus Release): `pmmake demo\pmmake.pms --build --mode=Release` baseline 3/3 builds OK; after PRU rename of 35 files (34 `.pas` + 1 `.inc`) and demo `uses` updates, rebuild 3/3 OK; `pmmake` idempotent (`corrected=0 kept=3`).
+- Demo `-auto` self-tests: `_001` 51 PASS / 0 FAIL, `_002` 91 PASS / 0 FAIL, `_003` 48 PASS / 0 FAIL; all exit code 0.
+- PRU rename: 34 `Z.h264.*.pas` → `H264.*.pas` plus `Z.h264.Platform.inc` → `H264.Platform.inc`; 3 demo form uses clauses updated by PRP; no old `Z.h264.` identifiers remain in source.
+- Delphi 13 Win64 compilation was verified on the mother library before export; this exported snapshot was not re-checked with `dcc64`.
+
+## Limits
+
+- Baseline profile only: no High profile, CABAC, B-frames, 8x8 transform, weighted prediction, 10-bit, or 4:2:2/4:4:4.
+- Encoder is pure Pascal (plus Win64 x64 SIMD kernels) and slower than x264; high resolution / high frame rate requires benchmarking.
+- x64 SIMD `.obj` are Win64 COFF; non-Win64 targets must not link them (pure-Pascal path is automatic or via `H264_PURE_PASCAL`).
+- Non-Win64 platforms (Linux/macOS/ARM/mobile) and Delphi use are not tested on this repository snapshot.
+- No MP4/MKV muxing, no audio, no network/streaming protocol, no general-purpose media player.
+- H.264 patent licensing is separate from GPLv3; no FTO analysis or patent license provided.
+- `dep\` is a fixed dependency closure snapshot, not a general Z-framework SDK; modifying it is not recommended.
+
+## Related projects
+
+- Z-PasMake (pmmake): <https://github.com/PassByYou888/Z-PasMake>
+- Z-MediaKit: <https://github.com/PassByYou888/Z-MediaKit>
+- FFmpeg: <https://ffmpeg.org/>
+
+## Keywords
+
+H.264, AVC, Baseline profile, ISO/IEC 14496-10, Annex-B, encoder, decoder, pure Pascal, Object Pascal, FPC, Lazarus, Delphi, SIMD, x64, multithreading, slice-parallel, ABR, rate control, Z-H264, Z framework, MemoryRaster, GPLv3
