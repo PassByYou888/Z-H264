@@ -4,11 +4,9 @@
 
 本目录包含三台 Lazarus / FPC（LCL）实验台，用来验证和演示 `src\` + `dep\` 中的纯 Pascal H.264 Baseline 编解码库。界面与日志为英文，正文控件不小于 12pt；打开任意 `.h264` 或录制结果时，读写文件都放在 exe 同目录并以 exe 文件名作前缀。
 
-| Demo | 用途 | `-auto` 自测 | 截图 |
-|---|---|---|---|
-| `_001_H264_ReaderWriterLab` | H.264 读写门面综合台：`Record 120 frames` 录制 320×240@30 gop30 qp26 的合成画面；`Play` / `Pause` 播放；`Open...` 打开任意 Annex-B `.h264`；`Prev key` / `Next key` 按关键帧跳转；`Fit: ON/OFF` 切换 Fit 缩放；`Self test` 运行内置检查 | 51 PASS / 0 FAIL | [`screenshots/_001_H264_ReaderWriterLab.jpg`](screenshots/_001_H264_ReaderWriterLab.jpg) |
-| `_002_H264_EncoderLab` | 编码参数实验台：左侧可改 Width / Height / FPS / Frames / GOP / QP 等参数，右侧 `MemoDocs` 说明每项含义、范围、默认值与改法；`Encode clip` 编码 `<exe>_encoded.h264`，`Decode + verify` 用 Reader 回读并计算 PSNR，`Defaults` 恢复默认值，`Self test` 运行内置检查 | 91 PASS / 0 FAIL | [`screenshots/_002_H264_EncoderLab.jpg`](screenshots/_002_H264_EncoderLab.jpg) |
-| `_003_H264_DecoderLab` | 解码参数实验台：`Generate sample` 生成 80 帧 320×240@25 的样例 `.h264`；`Decode frame` / `Next frame` / `Prev frame` 逐帧解码；可调缩放、解码去块、Seek 与拷贝模式，`Self test` 运行内置检查 | 48 PASS / 0 FAIL | [`screenshots/_003_H264_DecoderLab.jpg`](screenshots/_003_H264_DecoderLab.jpg) |
+- **`_001_H264_ReaderWriterLab`**：H.264 读写门面综合台：`Record 120 frames` 录制 320×240@30 gop30 qp26 的合成画面；`Play` / `Pause` 播放；`Open...` 打开任意 Annex-B `.h264`；`Prev key` / `Next key` 按关键帧跳转；`Fit: ON/OFF` 切换 Fit 缩放；`Self test` 运行内置检查自测：51 PASS / 0 FAIL；截图：[`screenshots/_001_H264_ReaderWriterLab.jpg`](screenshots/_001_H264_ReaderWriterLab.jpg)。
+- **`_002_H264_EncoderLab`**：编码参数实验台：左侧可改 Width / Height / FPS / Frames / GOP / QP 等参数，右侧 `MemoDocs` 说明每项含义、范围、默认值与改法；`Encode clip` 编码 `<exe>_encoded.h264`，`Decode + verify` 用 Reader 回读并计算 PSNR，`Defaults` 恢复默认值，`Self test` 运行内置检查自测：91 PASS / 0 FAIL；截图：[`screenshots/_002_H264_EncoderLab.jpg`](screenshots/_002_H264_EncoderLab.jpg)。
+- **`_003_H264_DecoderLab`**：解码参数实验台：`Generate sample` 生成 80 帧 320×240@25 的样例 `.h264`；`Decode frame` / `Next frame` / `Prev frame` 逐帧解码；可调缩放、解码去块、Seek 与拷贝模式，`Self test` 运行内置检查自测：48 PASS / 0 FAIL；截图：[`screenshots/_003_H264_DecoderLab.jpg`](screenshots/_003_H264_DecoderLab.jpg)。
 
 ## 构建与运行
 
