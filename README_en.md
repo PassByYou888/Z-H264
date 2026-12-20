@@ -119,6 +119,25 @@ The repository currently contains 3 Lazarus `.lpr` projects, so `demo\pmmake.pms
 - **Naming and dependencies**: codec units use `H264.*` and live only in `src\`; `dep\` keeps the original `Z.*` names for the Z-framework base and raster library closure.
 - **License note**: the repository includes x64 assembly kernels and encoder lineage from Fev H.264 (David Pethes, GPLv3-or-later), so the whole repository is released under GPL-3.0-or-later. See below and [`LICENSE`](LICENSE).
 
+## Related projects: the Z audio/video technology family
+
+The Z audio/video family consists of **audio/video application frameworks**, **basic video support libraries** and **basic audio support libraries**. The repositories have **no mandatory code dependency** on each other and each can be used standalone, yet they belong to one technical whole: the upper-layer application frameworks gather the codec libraries into a complete pure-Pascal media stack.
+
+- **Audio/video application frameworks (upper layer, gathering the codec libraries)**
+  - **[Z-MediaKit](https://github.com/PassByYou888/Z-MediaKit)** — pure-Pascal audio/video container, playback and streaming framework: natively muxes and demuxes MP4 / MKV / FLAC, drives the H.264 / H.265 video codecs and the MP3 / AAC / FLAC / Opus audio codecs (shipped in its `dep/` under their original `Z.*` names), and provides RTSP/RTMP push and pull plus an audio-master A/V-synchronised native player.
+  - **[MiniAudioPortPascal](https://github.com/PassByYou888/MiniAudioPortPascal)** — application-level Pascal audio framework: gathers the four basic audio codec libraries (as `MA.MP3.*` / `MA.AAC.*` / `MA.FLAC.*` / `MA.Opus.*`) with the MiniAudio engine, playback/capture, mixing and spatial audio into one unified `MA.*` audio stack.
+- **Basic video support libraries (video codecs, standalone repositories)**
+  - **[Z-H264](https://github.com/PassByYou888/Z-H264)** — pure-Pascal H.264 Baseline codec library: Annex-B stream Reader/Writer facade, slice-parallel multithreaded encoder, multithreaded decoder, Win64 x64 SIMD, GPL-3.0-or-later.
+  - **[Z-H265](https://github.com/PassByYou888/Z-H265)** — pure-Pascal H.265/HEVC intra-IRAP codec library: Annex-B stream Reader/Writer facade, 16x16-CTB intra encoder and decoder, slice-parallel multithreading and frame-batch decoding, Win64 x64 SIMD, GPL-3.0-or-later.
+- **Basic audio support libraries (audio codecs, mutually independent)**
+  - **[Z-MP3](https://github.com/PassByYou888/Z-MP3)** — standalone pure-Pascal MP3 codec library (MPEG-1 Layer III encoder + decoder with WAV / ID3 / Xing-LAME support).
+  - **[Z-AAC](https://github.com/PassByYou888/Z-AAC)** — standalone pure-Pascal AAC-LC codec library (ADTS / M4A / WAV I/O).
+  - **[Z-Flac](https://github.com/PassByYou888/Z-Flac)** — standalone pure-Pascal native FLAC codec library.
+  - **[Z-Opus](https://github.com/PassByYou888/Z-Opus)** — standalone pure-Pascal Opus (CELT-only) and Ogg Opus codec library.
+- **Build tool**: **[Z-PasMake / pmmake](https://github.com/PassByYou888/Z-PasMake)** — generates and builds the demo projects of these repositories.
+
+**Where this repository fits**: this repository (Z-H264) is a **basic video support library** covering only H.264 Baseline video coding and does not mandatorily depend on any other codec repository. For containers, playback, streaming or muxing audio with video use [Z-MediaKit](https://github.com/PassByYou888/Z-MediaKit) (its `dep/` carries this repository's `Z.h264.*` units). [Z-H265](https://github.com/PassByYou888/Z-H265)'s `dep/` also keeps this repository's shared `Z.h264.Common` / `Stats` / `Types` colour-conversion units. The audio side is covered by the four **basic audio support libraries** ([Z-MP3](https://github.com/PassByYou888/Z-MP3), [Z-AAC](https://github.com/PassByYou888/Z-AAC), [Z-Flac](https://github.com/PassByYou888/Z-Flac), [Z-Opus](https://github.com/PassByYou888/Z-Opus)) and the audio application framework [MiniAudioPortPascal](https://github.com/PassByYou888/MiniAudioPortPascal); they meet this library inside Z-MediaKit.
+
 ## Algorithm, copyright, patent, and license notes
 
 > This section is not legal advice. Consult a qualified lawyer for commercial use in your jurisdiction.
