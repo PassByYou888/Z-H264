@@ -14,7 +14,7 @@
 ## 原始绝对路径与重跑前提
 
 - `Z-H264.code_cfg` 的源目录指向母体 `<core-lib>\h264`、`<core-lib>\Render`、`<core-lib>` 与 `<demos>\h264_demo`，目标目录指向 `<repos>\Z-H264`；`job.json` 的 `source_dir` 指向 `<repos>\Z-H264`，`workspace_output` / `model_output` 指向 `<temp>\zh264_scb\rewrite\`，`units[].source` 指向改名前的 `<repos>\Z-H264\src\Z.h264.*`，PRP 输出目录为 `<repos>\Z-H264`。
-- 这些路径是当时构建机（TestHost-1）的盘符映射：`<core-lib>` 为 Z 系核心库共享盘，`<repos>` 为 Git 仓库共享盘，`<demos>` 为 Lazarus/FPC 演示盘；换机器重跑前请按实际挂载点调整。
+- 这些路径是当时构建机（CPU 环境）的盘符映射：`<core-lib>` 为 Z 系核心库共享盘，`<repos>` 为 Git 仓库共享盘，`<demos>` 为 Lazarus/FPC 演示盘；换机器重跑前请按实际挂载点调整。
 - **不能对当前源码树原样重跑**：现有 `src\` 的单元已经是 `H264.*`，`Z.h264.*` 文件已不存在，直接执行 `job.json` 的 PRP 步骤会因找不到源文件失败或无效。正确复现顺序是：
   1. 在干净目录用 `codebuilder\Z-H264.code_cfg` 重新导出（母体 `<core-lib>\h264` 中 7 个单元的 `{$I ..\h264\Z.h264.Platform.inc}` 已改为 `{$I Z.h264.Platform.inc}`）；
   2. 用 `pascal-unit-rewriter\job.json` 重新生成/确认 `_Model.OX2`，对新导出树运行 `PRP.exe -M:<model> -D:<新仓库>`（PRP 成功也可能返回退出码 1，以日志 `done.` 与产物为准）；

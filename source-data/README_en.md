@@ -14,7 +14,7 @@ This directory keeps the exact input files used to assemble this repository from
 ## Original absolute paths and rerun preconditions
 
 - `Z-H264.code_cfg` points at mother sources `<core-lib>\h264`, `<core-lib>\Render`, `<core-lib>`, and `<demos>\h264_demo`, with destination `<repos>\Z-H264`; `job.json` sets `source_dir` to `<repos>\Z-H264`, `workspace_output` / `model_output` to `<temp>\zh264_scb\rewrite\`, `units[].source` to the pre-rename `<repos>\Z-H264\src\Z.h264.*`, and PRP output to `<repos>\Z-H264`.
-- These are drive mappings of the build machine (TestHost-1): `<core-lib>` is the shared Z core library drive, `<repos>` the shared Git repository drive, `<demos>` the Lazarus/FPC demo drive. Adjust to your mounts before rerunning elsewhere.
+- These are drive mappings of the build machine (CPU 环境): `<core-lib>` is the shared Z core library drive, `<repos>` the shared Git repository drive, `<demos>` the Lazarus/FPC demo drive. Adjust to your mounts before rerunning elsewhere.
 - **Do not rerun these files against the current tree as-is**: `src\` now contains `H264.*` files and `Z.h264.*` no longer exists, so running the PRP step from `job.json` directly would fail or do nothing. The correct reproduction order is:
   1. Export into a clean directory with `codebuilder\Z-H264.code_cfg` (the 7 units in the mother `<core-lib>\h264` already use `{$I Z.h264.Platform.inc}` instead of `{$I ..\h264\Z.h264.Platform.inc}`);
   2. Regenerate or reuse the `_Model.OX2` from `pascal-unit-rewriter\job.json` and run `PRP.exe -M:<model> -D:<new repo>` on the fresh export (PRP may return exit code 1 even on success; judge by the `done.` log and outputs);
