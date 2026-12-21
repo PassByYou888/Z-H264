@@ -6,12 +6,10 @@ This directory keeps the exact input files used to assemble this repository from
 
 ## Contents
 
-| File | Purpose |
-|---|---|
-| `codebuilder\Z-H264.code_cfg` | CodeBuilder (SourceCodeBuilderTool) export config: 4 rules export the mother H.264 directory into `src\`, the Z-framework base and raster-library closure (216 + 86 files computed from real references) into `dep\`, the Lazarus labs into `demo\`, and clean `Z.Define.inc` |
-| `pascal-unit-rewriter\job.json` | PascalRewriteModelCli `pascal-unit-rewrite/v1` job spec: 35 Unit rules renaming `Z.h264.*` in `src\` (34 `.pas` + `Z.h264.Platform.inc`) to `H264.*`; 0 Symbol rules, 0 Custom rules |
-| `pascal-unit-rewriter\Z-H264.OX2` | Workspace generated from the job spec (five streams: Define / Unit / Pattern / Custom / Cfg), viewable in the PRP GUI modeler |
-| `pascal-unit-rewriter\Z-H264_Model.OX2` | PRP execution model generated from the job spec (three streams: Unit / Pattern / Custom) for `PRP.exe -M:<model> -D:<directory>` |
+- **`codebuilder\Z-H264.code_cfg`** — CodeBuilder (SourceCodeBuilderTool) export config: 4 rules export the mother H.264 directory into `src\`, the Z-framework base and raster-library closure (216 + 86 files computed from real references) into `dep\`, the Lazarus labs into `demo\`, and clean `Z.Define.inc`
+- **`pascal-unit-rewriter\job.json`** — PascalRewriteModelCli `pascal-unit-rewrite/v1` job spec: 35 Unit rules renaming `Z.h264.*` in `src\` (34 `.pas` + `Z.h264.Platform.inc`) to `H264.*`; 0 Symbol rules, 0 Custom rules
+- **`pascal-unit-rewriter\Z-H264.OX2`** — Workspace generated from the job spec (five streams: Define / Unit / Pattern / Custom / Cfg), viewable in the PRP GUI modeler
+- **`pascal-unit-rewriter\Z-H264_Model.OX2`** — PRP execution model generated from the job spec (three streams: Unit / Pattern / Custom) for `PRP.exe -M:<model> -D:<directory>`
 
 ## Original absolute paths and rerun preconditions
 
