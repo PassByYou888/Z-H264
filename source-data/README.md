@@ -6,12 +6,10 @@
 
 ## 文件清单
 
-| 文件 | 作用 |
-|---|---|
-| `codebuilder\Z-H264.code_cfg` | CodeBuilder（SourceCodeBuilderTool）导出配置：4 条规则把母体 H.264 目录导出到 `src\`，把 Z 系基础与光栅库闭包（按真实引用算出的 216 + 86 个文件）导出到 `dep\`，把 Lazarus 实验台导出到 `demo\`，并清洗 `Z.Define.inc` |
-| `pascal-unit-rewriter\job.json` | PascalRewriteModelCli 的 `pascal-unit-rewrite/v1` 任务单：35 条 Unit 规则，把 `src\` 的 `Z.h264.*`（34 个 `.pas` + `Z.h264.Platform.inc`）改名为 `H264.*`，0 条 Symbol / 0 条 Custom |
-| `pascal-unit-rewriter\Z-H264.OX2` | 由任务单生成的工作区（五流：Define / Unit / Pattern / Custom / Cfg），可用 PRP 的 GUI 建模器打开查看 |
-| `pascal-unit-rewriter\Z-H264_Model.OX2` | 由任务单生成的 PRP 执行模型（三流：Unit / Pattern / Custom），供 `PRP.exe -M:<model> -D:<目录>` 使用 |
+- **`codebuilder\Z-H264.code_cfg`** — CodeBuilder（SourceCodeBuilderTool）导出配置：4 条规则把母体 H.264 目录导出到 `src\`，把 Z 系基础与光栅库闭包（按真实引用算出的 216 + 86 个文件）导出到 `dep\`，把 Lazarus 实验台导出到 `demo\`，并清洗 `Z.Define.inc`
+- **`pascal-unit-rewriter\job.json`** — PascalRewriteModelCli 的 `pascal-unit-rewrite/v1` 任务单：35 条 Unit 规则，把 `src\` 的 `Z.h264.*`（34 个 `.pas` + `Z.h264.Platform.inc`）改名为 `H264.*`，0 条 Symbol / 0 条 Custom
+- **`pascal-unit-rewriter\Z-H264.OX2`** — 由任务单生成的工作区（五流：Define / Unit / Pattern / Custom / Cfg），可用 PRP 的 GUI 建模器打开查看
+- **`pascal-unit-rewriter\Z-H264_Model.OX2`** — 由任务单生成的 PRP 执行模型（三流：Unit / Pattern / Custom），供 `PRP.exe -M:<model> -D:<目录>` 使用
 
 ## 原始绝对路径与重跑前提
 
