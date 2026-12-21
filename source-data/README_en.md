@@ -13,10 +13,10 @@ This directory keeps the exact input files used to assemble this repository from
 
 ## Original absolute paths and rerun preconditions
 
-- `Z-H264.code_cfg` points at mother sources `X:\h264`, `X:\Render`, `X:\`, and `Q:\h264_demo`, with destination `R:\Z-H264`; `job.json` sets `source_dir` to `R:\Z-H264`, `workspace_output` / `model_output` to `D:\Temp\zh264_scb\rewrite\`, `units[].source` to the pre-rename `R:\Z-H264\src\Z.h264.*`, and PRP output to `R:\Z-H264`.
-- These are drive mappings of the build machine (AIBASE1): `X:` is the shared Z core library drive, `R:` the shared Git repository drive, `Q:` the Lazarus/FPC demo drive. Adjust to your mounts before rerunning elsewhere.
+- `Z-H264.code_cfg` points at mother sources `<core-lib>\h264`, `<core-lib>\Render`, `<core-lib>`, and `<demos>\h264_demo`, with destination `<repos>\Z-H264`; `job.json` sets `source_dir` to `<repos>\Z-H264`, `workspace_output` / `model_output` to `<temp>\zh264_scb\rewrite\`, `units[].source` to the pre-rename `<repos>\Z-H264\src\Z.h264.*`, and PRP output to `<repos>\Z-H264`.
+- These are drive mappings of the build machine (TestHost-1): `<core-lib>` is the shared Z core library drive, `<repos>` the shared Git repository drive, `<demos>` the Lazarus/FPC demo drive. Adjust to your mounts before rerunning elsewhere.
 - **Do not rerun these files against the current tree as-is**: `src\` now contains `H264.*` files and `Z.h264.*` no longer exists, so running the PRP step from `job.json` directly would fail or do nothing. The correct reproduction order is:
-  1. Export into a clean directory with `codebuilder\Z-H264.code_cfg` (the 7 units in the mother `X:\h264` already use `{$I Z.h264.Platform.inc}` instead of `{$I ..\h264\Z.h264.Platform.inc}`);
+  1. Export into a clean directory with `codebuilder\Z-H264.code_cfg` (the 7 units in the mother `<core-lib>\h264` already use `{$I Z.h264.Platform.inc}` instead of `{$I ..\h264\Z.h264.Platform.inc}`);
   2. Regenerate or reuse the `_Model.OX2` from `pascal-unit-rewriter\job.json` and run `PRP.exe -M:<model> -D:<new repo>` on the fresh export (PRP may return exit code 1 even on success; judge by the `done.` log and outputs);
   3. Rebuild the repository with `pmmake demo\pmmake.pms --build --mode=Release` as the post-rename compile gate.
 - Tool versions: CodeBuilder is SourceCodeBuilderTool (headless CLI), PascalRewriteModelCli / PRP are the 2026-12-20 builds, pmmake is Z-PasMake; files here keep their original bytes.
