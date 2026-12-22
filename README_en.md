@@ -173,3 +173,21 @@ These screenshots come from `-auto` self-test runs of the three Lazarus / FPC la
 **_003_H264_DecoderLab**: decoder parameter lab — frame-by-frame decode and seek, decoder deblock mode, scaling and copy mode, and multithreaded decoding switches; includes 48 built-in self-test checks.
 
 ![](demo/screenshots/_003_H264_DecoderLab.jpg)
+
+---
+
+## Technology Systems
+
+Classified by source files:
+
+- H.264 Video Codec (S13)
+- Rendering & Graphics (S09)
+- Core Library (S01)
+
+## Code Statistics
+
+- Code lines (non-empty, non-comment): 237,701
+- Physical lines: 306,082
+- Code files: 348
+- Language breakdown: Pascal 235,858 (99.2%); ASM 1,843 (0.8%)
+- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
