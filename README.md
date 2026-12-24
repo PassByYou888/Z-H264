@@ -102,7 +102,7 @@ demo\Binary\_001_H264_ReaderWriterLab.exe -auto
 ## 项目状态与边界
 
 - **核心能力**：✅ H.264 Baseline 编码（IDR + P、4:2:0 8-bit、CAVLC）、Baseline 解码（单/多 slice、去块、planar 输出）、Annex-B 裸流读写门面、帧索引与 Seek、Fit / 零拷贝读取、slice-parallel 多线程编码与多线程解码、x64 SIMD 内核（Win64）。
-- **编译器与平台验证**：✅ FPC 3.2.2（Windows x64，Lazarus Release）：`pmmake` 基线编译 3/3 通过，改名后再次编译 3/3 通过，三台 `-auto` 自测 51 / 91 / 48 全部 PASS、0 FAIL、exit 0，`pmmake` 幂等。⚠️ Delphi 13 Win64 在母体源码上通过编译验证，本次导出的仓库快照未再单独用 `dcc64` 复测；非 Win64 / ARM / 移动端走纯 Pascal 路径但未实测，需自行验证。
+- **编译器与平台验证**：✅ FPC 3.2.2（Windows x64，Lazarus Release）：`pmmake` 基线编译 3/3 通过，改名后再次编译 3/3 通过，三台 `-auto` 自测 51 / 91 / 48 全部 PASS、0 FAIL、exit 0，`pmmake` 幂等。⚠️ Delphi 13 Win64 在母体源码上通过编译验证，本次导出的仓库快照未再单独用 `dcc64` 复测。✅ Linux x86_64（FPC 3.2.2，2026-12-24）：`src` + `dep` 编译通过，控制台冒烟 `tests/linux_smoke/smoke_h264_linux.pas` 完成 128×96 5 帧编码→解码回环（单线程 / 固定 4 slice / 自动线程三种模式，平均亮度误差 1.05 / 1.28 / 1.16 LSB，exit 0）；LCL GUI demo 未在 Linux 构建。⚠️ 其他非 Win64 / ARM / 移动端走纯 Pascal 路径但未实测，需自行验证。
 - **能力边界**：仅录/出 Baseline profile（`profile_idc = 66`），无 B 帧、无 CABAC、无 8×8 变换、无 High profile、无 10-bit；编码器只支持 IDR + P 帧；Reader 是帧索引 + 按需解码模型，不是流式播放器；不含 MP4 / MKV 封装、不含音频、不含网络协议栈；纯 Pascal 编码速度远低于 x264，高分辨率/高帧率场景请实测后再决定是否采用。x64 SIMD `.obj` 是 Win64 COFF，非 Win64 目标不能链接。
 - **命名与依赖**：H.264 本体单元统一为 `H264.*`，以 `src\` 为唯一源码目录；`dep\` 是保留 `Z.*` 原名的 Z 系基础与光栅库闭包，不擅自剥离或改名。
 - **许可证提示**：本仓库包含源自 Fev H.264（David Pethes，GPLv3-or-later）的 x64 汇编内核与编码器血缘，因此整体按 GPL-3.0-or-later 发布，详见下文与 [`LICENSE`](LICENSE)。

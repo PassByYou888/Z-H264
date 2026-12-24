@@ -134,6 +134,7 @@ Dependencies (`dep\`): Z-framework base (`Z.Core`, `Z.PascalStrings`, `Z.UPascal
 
 - FPC 3.2.2 (Windows x64, Lazarus Release): `pmmake demo\pmmake.pms --build --mode=Release` baseline 3/3 builds OK; after PRU rename of 35 files (34 `.pas` + 1 `.inc`) and demo `uses` updates, rebuild 3/3 OK; `pmmake` idempotent (`corrected=0 kept=3`).
 - Demo `-auto` self-tests: `_001` 51 PASS / 0 FAIL, `_002` 91 PASS / 0 FAIL, `_003` 48 PASS / 0 FAIL; all exit code 0.
+- Linux x86_64 (FPC 3.2.2, console smoke `tests/linux_smoke/smoke_h264_linux.pas`): `src` + `dep` compile; 5 frames 128x96 encode→decode round trip passes in 3 thread modes (single / fixed 4 slices / auto), mean |dY| 1.05 / 1.28 / 1.16, exit 0. LCL GUI demos were not built on Linux.
 - PRU rename: 34 `Z.h264.*.pas` → `H264.*.pas` plus `Z.h264.Platform.inc` → `H264.Platform.inc`; 3 demo form uses clauses updated by PRP; no old `Z.h264.` identifiers remain in source.
 - Delphi 13 Win64 compilation was verified on the mother library before export; this exported snapshot was not re-checked with `dcc64`.
 
@@ -142,7 +143,7 @@ Dependencies (`dep\`): Z-framework base (`Z.Core`, `Z.PascalStrings`, `Z.UPascal
 - Baseline profile only: no High profile, CABAC, B-frames, 8x8 transform, weighted prediction, 10-bit, or 4:2:2/4:4:4.
 - Encoder is pure Pascal (plus Win64 x64 SIMD kernels) and slower than x264; high resolution / high frame rate requires benchmarking.
 - x64 SIMD `.obj` are Win64 COFF; non-Win64 targets must not link them (pure-Pascal path is automatic or via `H264_PURE_PASCAL`).
-- Non-Win64 platforms (Linux/macOS/ARM/mobile) and Delphi use are not tested on this repository snapshot.
+- Linux x86_64 is compile- and run-verified for the library units (console smoke only); LCL GUI demos, macOS / ARM / mobile targets and Delphi are not tested on this repository snapshot.
 - No MP4/MKV muxing, no audio, no network/streaming protocol, no general-purpose media player.
 - H.264 patent licensing is separate from GPLv3; no FTO analysis or patent license provided.
 - `dep\` is a fixed dependency closure snapshot, not a general Z-framework SDK; modifying it is not recommended.
