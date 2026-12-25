@@ -48,7 +48,7 @@ implementation
 
 { Only the Win64 x64 build links this COFF object. Delphi resolves each unit's
   external symbols independently, so every consuming unit names the object
-  before its external declarations. FPC links it once in H264.Util. }
+  before its external declarations. FPC links it once in Z.h264.Util. }
 {$IF Defined(H264_X64_SIMD)}
 {$IFNDEF FPC}
 {$L h264_simd_x64.obj}

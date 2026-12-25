@@ -94,7 +94,7 @@ begin
   umlBlockRead(ioHandle, token[0], 9);
 
   if not CompareMemory(@token[0], @Y4M_Token[0], 9) then
-      RaiseInfo('Not a H264.Y4M format');
+      RaiseInfo('Not a Z.h264.Y4M format');
 
   umlBlockRead(ioHandle, c, 1);
 
@@ -175,7 +175,7 @@ var
 begin
   umlBlockRead(ioHandle, magic[0], FRAME_MAGIC_SIZE);
   if not CompareMemory(@magic[0], @FRAME_MAGIC[0], FRAME_MAGIC_SIZE) then
-      RaiseInfo('Not a H264.Y4M Frame');
+      RaiseInfo('Not a Z.h264.Y4M Frame');
   umlBlockRead(ioHandle, FImage.plane[0]^, FFrameSize);
   inc(FCurrentFrame);
   FImage.frame_num := FCurrentFrame;
@@ -199,7 +199,7 @@ begin
 
   umlBlockRead(ioHandle, magic[0], FRAME_MAGIC_SIZE);
   if not CompareMemory(@magic[0], @FRAME_MAGIC[0], FRAME_MAGIC_SIZE) then
-      RaiseInfo('Not a H264.Y4M Frame');
+      RaiseInfo('Not a Z.h264.Y4M Frame');
   umlBlockRead(ioHandle, FImage.plane[0]^, FFrameSize);
   FImage.frame_num := FCurrentFrame;
   Result := FImage;

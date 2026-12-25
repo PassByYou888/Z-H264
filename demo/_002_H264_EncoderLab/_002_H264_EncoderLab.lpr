@@ -1,6 +1,6 @@
 program _002_H264_EncoderLab;
 
-{ H.264 Encoder Lab - Lazarus / FPC (LCL) demo for src\H264.Writer.pas
+{ H.264 Encoder Lab - Lazarus / FPC (LCL) demo for X:\h264\Z.h264.Writer.pas
   (TH264_Writer).
 
   Purpose: expose every encoder tuning parameter of the pure-Pascal H.264

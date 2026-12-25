@@ -816,15 +816,18 @@ begin
 
   ResetDecoderState;
   FNextDecodeIndex := kf;
-  for i := kf to target - 1 do
-    begin
-      if not DecodeOneAU(i, img) then
-        begin
-          FNextDecodeIndex := FFrameCount;
-          Exit;
-        end;
-      DisposeObject(img);
-    end;
+  // Use a while loop with an Int64 counter: FPC i386 rejects Int64 for-loop counters.
+  i := kf;
+  while i < target do
+  begin
+    if not DecodeOneAU(i, img) then
+      begin
+        FNextDecodeIndex := FFrameCount;
+        Exit;
+      end;
+    DisposeObject(img);
+    Inc(i);
+  end;
   if DecodeOneAU(target, img) then
     begin
       FPendingImage := img;

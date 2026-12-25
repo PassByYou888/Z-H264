@@ -16,7 +16,7 @@ uses
   Z.Core, H264.Types, H264.Common, H264.Util;
 
 { Slice-aware MVP / P_SKIP prediction. The availability arguments mirror the
-  decoder (H264.dec.Recon.dec_mb_predict_mv): a neighbour outside the current
+  decoder (Z.h264.dec.Recon.dec_mb_predict_mv): a neighbour outside the current
   slice is treated as PART_NOT_AVAILABLE. The 3-argument overload is the
   original frame-wide form (everything available). }
 procedure mb_load_mvs(var mb: TMacroblock; const frame: TFrame; const num_ref_frames: int32_t); overload;

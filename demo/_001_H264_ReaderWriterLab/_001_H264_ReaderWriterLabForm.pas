@@ -1,8 +1,8 @@
 unit _001_H264_ReaderWriterLabForm;
 
 { Demo for the standalone H.264 reader / writer libraries (Lazarus / FPC, LCL).
-    - src\H264.Writer.pas  (TH264_Writer)  : synthetic frames -> Annex-B stream
-    - src\H264.Reader.pas  (TH264_Reader)  : Annex-B stream -> frames, seek, FitRect
+    - X:\h264\Z.h264.Writer.pas  (TH264_Writer)  : synthetic frames -> Annex-B stream
+    - X:\h264\Z.h264.Reader.pas  (TH264_Reader)  : Annex-B stream -> frames, seek, FitRect
 
   The form is designed in the visual designer (.lfm); no control is created in
   code. Every file this demo reads or writes lives next to the executable and
@@ -1055,7 +1055,7 @@ begin
     begin
       c.Brush.Style := bsClear;
       c.Font.Color := clSilver;
-      hint := 'No stream loaded. Click "Record 120 frames" to create a clip with H264.Writer,' + sLineBreak +
+      hint := 'No stream loaded. Click "Record 120 frames" to create a clip with Z.H264.Writer,' + sLineBreak +
         'or "Open..." to pick a .h264 file. "Self test" runs the built-in checks in the log below.';
       c.TextRect(Rect(PicMargin, 0, PaintBox.Width - PicMargin, PaintBox.Height), 16, 24, hint);
       c.Brush.Style := bsSolid;

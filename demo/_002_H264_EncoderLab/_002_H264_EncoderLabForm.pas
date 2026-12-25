@@ -1,7 +1,7 @@
 unit _002_H264_EncoderLabForm;
 
-{ H.264 Encoder Lab - interacts with src\H264.Writer.pas (TH264_Writer)
-  and src\H264.Reader.pas (TH264_Reader, used by "Decode + verify").
+{ H.264 Encoder Lab - interacts with X:\h264\Z.h264.Writer.pas (TH264_Writer)
+  and X:\h264\Z.h264.Reader.pas (TH264_Reader, used by "Decode + verify").
 
   The form is designed in the visual designer (.lfm); no control is created in
   code. Every file the demo writes lives next to the executable and uses the
@@ -245,7 +245,7 @@ procedure T_002_H264_EncoderLabForm.LoadDocs;
 begin
   MemoDocs.Lines.Clear;
   MemoDocs.Lines.Add('PURPOSE');
-  MemoDocs.Lines.Add('Encode synthetic frames with H264.Writer (TH264_Writer) and try every encoder tuning knob without recompiling. The preview on the left shows the synthetic source; after Decode + verify it also shows the decoded last frame.');
+  MemoDocs.Lines.Add('Encode synthetic frames with Z.H264.Writer (TH264_Writer) and try every encoder tuning knob without recompiling. The preview on the left shows the synthetic source; after Decode + verify it also shows the decoded last frame.');
   MemoDocs.Lines.Add('');
   MemoDocs.Lines.Add('HOW EACH VALUE IS CHANGED');
   MemoDocs.Lines.Add('All numbers are TEdit boxes: type a value and click "Encode clip" (or "Decode + verify" to re-check the last encoded clip). Checkboxes apply on the next Encode clip. "Defaults" restores the starting values. Out-of-range input is rejected with a message in the log; nothing is silently clamped by the demo (the encoder library itself clamps Chroma QP offset against QP as noted below).');

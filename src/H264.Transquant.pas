@@ -30,7 +30,7 @@ uses
   H264.Util;
 
 {$IF Defined(H264_X64_SIMD)}
-{ Resolved from the single h264_simd_x64.obj linked by H264.Util. }
+{ Resolved from the single h264_simd_x64.obj linked by Z.h264.Util. }
 {$IFNDEF FPC}
 {$L h264_simd_x64.obj}
 {$ENDIF}
