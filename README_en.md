@@ -1,8 +1,10 @@
 # Z-H264
 
-> **Development philosophy: human-centered, AI-assisted.** All of Lao Zhang's projects follow this principle: without AI, people can still competently take over and continue the existing development. For example, you can take a repository's code and carry on development completely independently of AI, relying on the source code, documentation and standard engineering workflows; AI is a force that accelerates development, not a barrier to taking over a project.
+> **Z-series open-source navigation**: this project is part of the Z-series open-source ecosystem. Project entry [zpascal.net/capability/h264-codec.html](https://zpascal.net/capability/h264-codec.html) · Capability and download overview [zpascal.net](https://zpascal.net/) · Desktop workbench [Z-Studio](https://zpascal.net/zstudio.html) · GitHub [@PassByYou888](https://github.com/PassByYou888) · Feedback [Issues](https://github.com/PassByYou888/Z-H264/issues)
 
 > Chinese version: [README.md](README.md) | English version: [README_en.md](README_en.md)
+
+> **Development philosophy: human-centered, AI-assisted.** All of Lao Zhang's projects follow this principle: without AI, people can still competently take over and continue the existing development. For example, you can take a repository's code and carry on development completely independently of AI, relying on the source code, documentation and standard engineering workflows; AI is a force that accelerates development, not a barrier to taking over a project.
 
 **A pure-Pascal H.264 Baseline codec library: an Annex-B elementary stream Reader/Writer facade, a low-level encoder and decoder, slice-parallel multithreaded encoding and multithreaded decoding, and Win64 x64 SIMD kernels; the repository ships the complete Z-framework base and raster-library dependency closure, builds with FPC 3.2.2 and Delphi 13, and is licensed under GPL-3.0-or-later.**
 
